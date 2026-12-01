@@ -11,6 +11,7 @@ A static academic homepage based on [Jon Barron's website](https://jonbarron.inf
 - `images/avatar.png`: Original profile photo. Displayed at up to 200px on desktop and 160px on mobile, with a circular crop that preserves space above the head without changing the source image.
 - `images/hi.png`: Alternate avatar, displayed in the same circular area as the original.
 - `images/wechat.jpg`: Original WeChat QR code, kept in JPEG format and opened through the WeChat contact link.
+- `images/parser.jpg`: ParS3R figure showing the input photographs and the reconstructed 3D point cloud with hierarchical labels. The publication thumbnail links to this original JPEG.
 - `images/feed-forward-ar-teaser.png`: Illustration for the mobile AR paper, taken from the [original used in the project README](https://github.com/uan021112/Feed-forward_model_meets_AR/blob/main/assets/teaser.png). The image appears beside the text on desktop and above it on mobile. Its full aspect ratio is preserved, and clicking the thumbnail opens the original.
 - `art-design/index.html`: Art & Design gallery at `/art-design/`, sharing the homepage stylesheet and providing a link back home. The gallery uses two columns on desktop and one on mobile, with the dormitory bed labels spanning the full row. The complete recruitment graphic is available in a height-limited scrolling region that also supports keyboard scrolling when focused.
 - `images/art-design/`: Original artwork with English filenames: `dormitory-bed-labels.jpg`, `youth-league-recruitment.jpg`, and `freshman-welcome-poster.jpg`.
