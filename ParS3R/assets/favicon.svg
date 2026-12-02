@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2465a7"/><path d="M19 46V17h15c9 0 14 4 14 12s-5 12-14 12h-7v5zm8-12h7c4 0 6-2 6-5s-2-5-6-5h-7z" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title description">
+  <title id="title">ParS3R</title>
+  <desc id="description">Code braces surround a syntax tree: an input token is parsed into a hierarchy of structured parts.</desc>
+  <rect width="64" height="64" rx="14" fill="#2465a7"/>
+  <!-- Source syntax encloses the structured result of parsing. -->
+  <g fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 12a4 4 0 0 0-4 4v9c0 4-1 7-4 7 3 0 4 3 4 7v9a4 4 0 0 0 4 4"/>
+    <path d="M50 12a4 4 0 0 1 4 4v9c0 4 1 7 4 7-3 0-4 3-4 7v9a4 4 0 0 1-4 4"/>
+  </g>
+  <path d="M32 23v9M23 41V32h18v9" fill="none" stroke="#d5e7f6" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="26" y="12" width="12" height="12" rx="3" fill="#ffffff"/>
+  <rect x="18" y="40" width="10" height="10" rx="2.5" fill="#ffffff"/>
+  <rect x="36" y="40" width="10" height="10" rx="2.5" fill="#ffffff"/>
+</svg>
