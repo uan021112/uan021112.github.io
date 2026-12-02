@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ParS3R reconstructs part-aware, hierarchical 3D scenes from unposed images in a feed-forward pass. Explore the method, multi-view results, video, and code.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://uan021112.github.io/ParS3R/">
+  <meta property="og:url" content="https://uan021112.github.io/ParS3R/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ParS3R: Feed-Forward Part-Aware Hierarchical Semantic 3D Scene Reconstruction">
+  <meta property="og:description" content="From unposed images to 3D scenes with a hierarchy of parts. Explore the ParS3R research project.">
+  <meta property="og:image" content="https://uan021112.github.io/ParS3R/assets/figures/app.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>ParS3R — Hierarchical Semantic 3D Scene Reconstruction</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-paper" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h6"/></symbol>
+    <symbol id="icon-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+    <symbol id="icon-benchmark" viewBox="0 0 24 24"><path d="M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7M2 20h20"/></symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8z"/></symbol>
+    <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+
+  <header class="project-header container" id="top">
+    <p class="eyebrow">A hierarchy of parts. A whole 3D scene.</p>
+    <h1><span class="project-name">ParS3R</span>: <span class="nowrap">Feed-Forward</span> <span class="nowrap">Part-Aware</span><br class="desktop-break"> Hierarchical Semantic 3D Scene Reconstruction</h1>
+    <!-- Add the confirmed author list and affiliations here when available. -->
+    <p class="project-subtitle">From unposed images to a 3D world with structure.</p>
+    <nav class="project-links" aria-label="Project resources">
+      <span class="project-link unavailable" aria-label="Paper: coming soon">
+        <span class="resource-icon"><svg class="icon"><use href="#icon-paper"/></svg></span>
+        <span class="resource-label">Paper</span><span class="resource-note">Coming soon</span>
+      </span>
+      <a class="project-link" href="https://youtu.be/Rh4_QUzuR-c" target="_blank" rel="noopener noreferrer">
+        <span class="resource-icon"><svg class="icon"><use href="#icon-video"/></svg></span>
+        <span class="resource-label">Video</span><span class="resource-note">Watch on YouTube</span>
+      </a>
+      <span class="project-link unavailable" aria-label="Benchmark: coming soon">
+        <span class="resource-icon"><svg class="icon"><use href="#icon-benchmark"/></svg></span>
+        <span class="resource-label">Benchmark</span><span class="resource-note">Coming soon</span>
+      </span>
+      <a class="project-link" href="https://github.com/uan021112/ParS3R" target="_blank" rel="noopener noreferrer">
+        <span class="resource-icon"><svg class="icon"><use href="#icon-code"/></svg></span>
+        <span class="resource-label">Code</span><span class="resource-note">View on GitHub</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <figure class="teaser container">
+      <div class="teaser-labels" aria-hidden="true"><span>RGB reconstruction</span><span>Part features</span><span>Hierarchy · Level 1</span><span>Hierarchy · Level 2</span></div>
+      <img src="assets/figures/app.webp" width="2200" height="498" fetchpriority="high" alt="An indoor scene reconstructed as a colored point cloud, part-feature visualization, two levels of hierarchical regions.">
+      <figcaption><strong>One scene, multiple levels of understanding.</strong> ParS3R jointly recovers 3D geometry and part features,<br class="desktop-break"> organizing a scene into a consistent hierarchy of regions.</figcaption>
+    </figure>
+
+    <nav class="section-nav container" aria-label="On this page">
+      <a href="#overview">Overview</a><a href="#results">3D results</a><a href="#method">Method</a><a href="#comparisons">Comparisons</a><a href="#video">Video</a>
+    </nav>
+
+    <section class="section prose-section container" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Overview</h2>
+      <!-- This project overview is based on the code repository, not the unpublished paper's abstract. -->
+      <p>Understanding a 3D scene means recovering both its geometry and the parts that compose it. <strong>ParS3R</strong> is a feed-forward approach to part-aware, hierarchical semantic 3D scene reconstruction. Given RGB images of the same scene, it reconstructs a colored point cloud and groups its points into parts at multiple levels of detail, without input camera poses or per-scene optimization.</p>
+      <p>The network jointly predicts depth, camera parameters, and a 16-dimensional part feature for each pixel. These predictions lift image features into 3D, where clustering produces nested regions with labels shared across views. The resulting hierarchy lets us explore a scene from fine-grained parts to larger regions.</p>
+      <div class="key-properties" aria-label="Key properties">
+        <div><strong>Unposed images</strong><span>No input camera poses</span></div>
+        <div><strong>Feed-forward prediction</strong><span>No per-scene optimization</span></div>
+        <div><strong>Hierarchical parts</strong><span>Consistent across views</span></div>
+      </div>
+    </section>
+
+    <section class="results-band" id="results" aria-labelledby="results-title">
+      <div class="container section">
+        <div class="section-heading"><p class="eyebrow">Explore the reconstructions</p><h2 id="results-title">Scenes, from whole to part.</h2><p>Switch scenes and explore how the same geometry is grouped at different levels.</p></div>
+        <div class="viewer" id="scene-viewer">
+          <div class="viewer-toolbar">
+            <div class="scene-buttons" role="group" aria-label="Choose a scene">
+              <button type="button" class="scene-button active" data-scene="truck" aria-pressed="true">Truck</button>
+              <button type="button" class="scene-button" data-scene="building" aria-pressed="false">Building</button>
+              <button type="button" class="scene-button" data-scene="replica" aria-pressed="false">Replica</button>
+              <button type="button" class="scene-button" data-scene="scannet" aria-pressed="false">ScanNet++</button>
+            </div>
+            <div class="level-control"><label for="hierarchy-level">Part granularity</label><select id="hierarchy-level"><option value="fine">Fine</option><option value="medium">Medium</option><option value="coarse">Coarse</option></select></div>
+          </div>
+          <div class="video-grid" aria-label="Synchronized scene visualizations">
+            <figure class="video-panel"><video id="scene-rgb" muted loop playsinline preload="none" poster="assets/posters/truck-000-rgb.webp" src="videos/3d/truck/000-rgb.mp4" aria-label="Truck: RGB reconstruction"></video><figcaption><span>RGB reconstruction</span><span class="panel-detail">Geometry + appearance</span></figcaption></figure>
+            <figure class="video-panel"><video id="scene-pca" muted loop playsinline preload="none" poster="assets/posters/truck-001-pca.webp" src="videos/3d/truck/001-pca.mp4" aria-label="Truck: part feature PCA"></video><figcaption><span>Part features</span><span class="panel-detail">PCA visualization</span></figcaption></figure>
+            <figure class="video-panel"><video id="scene-parts" muted loop playsinline preload="none" poster="assets/posters/truck-002-fine.webp" src="videos/3d/truck/002-fine.mp4" aria-label="Truck: fine parts"></video><figcaption><span>Hierarchical parts</span><span class="panel-detail" id="level-caption">Fine granularity</span></figcaption></figure>
+          </div>
+          <div class="playback-controls">
+            <button type="button" class="playback-button" id="playback-toggle" aria-label="Play scene animations"><svg class="icon"><use href="#icon-play"/></svg><span>Play</span></button>
+            <label class="sr-only" for="video-progress">Scene animation position</label><input type="range" id="video-progress" min="0" max="1000" value="0" step="1" aria-valuetext="0%">
+            <span class="viewer-status" id="viewer-status" role="status">Truck · Fine</span>
+          </div>
+        </div>
+        <p class="figure-note">Colors identify regions within each scene, rather than object class names. All three views follow the same camera path.</p>
+        <noscript><p class="noscript-note">Enable JavaScript to switch scenes and play the synchronized results. The images above show the Truck scene.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section container" id="method" aria-labelledby="method-title">
+      <div class="section-heading"><p class="eyebrow">How it works</p><h2 id="method-title">Geometry and appearance, together.</h2><p>Reconstruct the scene, learn its parts, and recover their hierarchy.</p></div>
+      <figure class="research-figure">
+        <button type="button" class="figure-button" data-lightbox data-caption="The ParS3R framework combines geometry and appearance features, predicts depth and cameras, and groups hierarchy-aware features into a 3D point cloud." aria-label="Enlarge the ParS3R method diagram">
+          <img src="assets/figures/method.webp" width="2200" height="985" loading="lazy" alt="ParS3R pipeline: unposed images enter geometry and appearance encoders. Geometry and semantic heads predict depth, cameras, and hierarchy-aware features, which are unprojected and clustered into hierarchical 3D point clouds.">
+          <span class="zoom-label"><svg class="icon"><use href="#icon-expand"/></svg>Enlarge</span>
+        </button>
+      </figure>
+      <div class="method-details">
+        <div><h3>Reconstruct geometry</h3><p>Predict depth and camera parameters directly from multiple unposed images of a scene.</p></div>
+        <div><h3>Learn part features</h3><p>Combine geometry and appearance in a semantic head, trained with hierarchical contrastive learning.</p></div>
+        <div><h3>Recover a hierarchy</h3><p>Lift pixels into 3D and cluster their features to reveal nested, consistent regions across views.</p></div>
+      </div>
+    </section>
+
+    <section class="section comparison-section container" id="comparisons" aria-labelledby="comparisons-title">
+      <div class="section-heading"><h2 id="comparisons-title">A closer look at the results</h2><p>Qualitative visualizations across scenes, methods, and model components.</p></div>
+      <div class="comparison-tabs" role="tablist" aria-label="Qualitative results">
+        <button type="button" role="tab" id="tab-segmentation" aria-selected="true" aria-controls="comparison-panel" tabindex="0" data-comparison="segmentation">2D segmentation</button>
+        <button type="button" role="tab" id="tab-reconstruction" aria-selected="false" aria-controls="comparison-panel" tabindex="-1" data-comparison="reconstruction">3D reconstruction</button>
+        <button type="button" role="tab" id="tab-unseen" aria-selected="false" aria-controls="comparison-panel" tabindex="-1" data-comparison="unseen">Unseen scenes</button>
+        <button type="button" role="tab" id="tab-ablation" aria-selected="false" aria-controls="comparison-panel" tabindex="-1" data-comparison="ablation">Ablations</button>
+      </div>
+      <figure class="research-figure comparison-figure" id="comparison-panel" role="tabpanel" aria-labelledby="tab-segmentation" tabindex="0">
+        <button type="button" class="figure-button" id="comparison-enlarge" data-lightbox data-caption="Qualitative part segmentation alongside ground truth and the baselines shown in the supplied comparison figure." aria-label="Enlarge the qualitative comparison">
+          <img id="comparison-image" src="assets/figures/compare.webp" width="2200" height="1296" loading="lazy" alt="Part segmentation comparisons showing RGB images, ground truth, OmniSeg3D, THGS, SAGA, IGGT, and ParS3R.">
+          <span class="zoom-label"><svg class="icon"><use href="#icon-expand"/></svg>Enlarge</span>
+        </button>
+        <figcaption id="comparison-caption">Qualitative part segmentation alongside ground truth and the baselines shown in the supplied comparison figure.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section video-section container" id="video" aria-labelledby="video-title">
+      <div class="section-heading"><h2 id="video-title">See ParS3R in motion</h2><p>A video walkthrough of the project and its 3D results.</p></div>
+      <div class="youtube-player" id="youtube-player">
+        <button type="button" class="video-cover" id="load-video" aria-label="Play the ParS3R project video from YouTube">
+          <img src="assets/figures/app.webp" width="2200" height="498" loading="lazy" alt="Four visualizations of a reconstructed indoor scene.">
+          <span class="video-cover-content"><span class="video-wordmark">ParS3R</span><span class="play-circle"><svg class="icon"><use href="#icon-play"/></svg></span><span class="video-cover-label">Watch the project video</span></span>
+        </button>
+      </div>
+      <p class="video-fallback"><a href="https://youtu.be/Rh4_QUzuR-c" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+    </section>
+
+    <section class="release-section container" id="resources" aria-labelledby="release-title">
+      <div><h2 id="release-title">Paper &amp; benchmark</h2><p>The paper and benchmark have not been released yet.<br>Links will be added here when they become available.</p></div>
+      <span class="release-badge">Coming soon</span>
+    </section>
+  </main>
+
+  <footer class="footer container"><p><strong>ParS3R</strong><span>Part-aware hierarchical 3D scene reconstruction.</span></p><p class="credits">Layout inspired by <a href="https://jonbarron.info/mipnerf360/" target="_blank" rel="noopener noreferrer">mip-NeRF 360</a>.<a class="back-to-top" href="#top">Back to top</a></p></footer>
+
+  <dialog class="lightbox" id="figure-dialog" aria-labelledby="lightbox-caption">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close enlarged figure"><svg class="icon"><use href="#icon-close"/></svg></button>
+    <img id="lightbox-image" alt="">
+    <p id="lightbox-caption"></p>
+  </dialog>
+</body>
+</html>

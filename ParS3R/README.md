@@ -1,0 +1,18 @@
+# ParS3R project page
+
+Website: [uan021112.github.io/ParS3R/](https://uan021112.github.io/ParS3R/)
+
+A static academic project page inspired by [mip-NeRF 360](https://jonbarron.info/mipnerf360/). The page uses HTML, CSS, and JavaScript; no build step is required. GitHub Pages publishes it alongside the existing homepage from the repository's `main` branch.
+
+- `index.html`: Project title, overview, resource links, method, qualitative comparisons, and video.
+- `assets/styles.css`: Desktop and mobile layout.
+- `assets/app.js`: Four scenes, synchronized local videos, hierarchy selection, comparison tabs, and figure enlargement.
+- `assets/figures/`: WebP figures converted from the supplied PDFs.
+- `assets/posters/`: Video posters for static previews and reduced-motion mode.
+- `videos/3d/`: The supplied Truck, Building, Replica, and ScanNet++ animations.
+
+The [video](https://youtu.be/Rh4_QUzuR-c) and [code](https://github.com/uan021112/ParS3R) links are live. Paper and Benchmark remain marked **Coming soon** until their URLs are available. The current Overview is based on the code repository; it is not the unpublished paper's official abstract. Author details and BibTeX have not been added without confirmed publication text for this page.
+
+Replica provides Fine and Coarse levels. The original filename `002-corase.mp4` is intentionally preserved in the scene mapping. All other scenes have Fine, Medium, and Coarse levels.
+
+When updating the page, keep asset links relative to this directory and preserve the canonical URL and sharing-image metadata. Commit changes under `ParS3R/` and push to `main`; GitHub Pages will publish them automatically.
