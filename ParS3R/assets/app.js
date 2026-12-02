@@ -183,10 +183,11 @@ const comparisons = {
     alt: "ParS3R and IGGT reconstructions of outdoor and indoor scenes, with RGB, feature PCA, and three hierarchy levels.",
     caption: "Multi-view 3D reconstructions with RGB appearance, feature PCA, and hierarchical region assignments. ParS3R and IGGT are shown for each scene.",
   },
-  unseen: {
+  challenging: {
     file: "ood", width: 2200, height: 992,
-    alt: "Input images and reconstructed point clouds for a building facade, an indoor object, and a room, shown at three hierarchy levels.",
-    caption: "Additional scenes visualized as RGB point clouds, part features, and three levels of hierarchical segmentation.",
+    conditions: ["Dark", "Blur", "Dynamic"],
+    alt: "Reconstruction under challenging conditions. Top row: a dark scene. Middle row: blurry input images. Bottom row: a dynamic scene. Columns show input images, RGB, feature PCA, and three hierarchy levels.",
+    caption: "Top to bottom: dark scenes, blurry images, and dynamic scenes. Each row shows input images, RGB reconstruction, part-feature PCA, and three levels of hierarchical segmentation.",
   },
   ablation: {
     file: "ablation", width: 2200, height: 1171,
@@ -207,6 +208,15 @@ function selectComparison(tab) {
   img.alt = entry.alt;
   img.width = entry.width;
   img.height = entry.height;
+  const conditions = entry.conditions ?? [];
+  const rowLabels = document.getElementById("condition-row-labels");
+  rowLabels.replaceChildren(...conditions.map((condition) => {
+    const label = document.createElement("span");
+    label.textContent = condition;
+    return label;
+  }));
+  rowLabels.hidden = conditions.length === 0;
+  document.getElementById("comparison-panel").classList.toggle("has-condition-labels", conditions.length > 0);
   document.getElementById("comparison-panel").setAttribute("aria-labelledby", tab.id);
   document.getElementById("comparison-caption").textContent = entry.caption;
   document.getElementById("comparison-enlarge").dataset.caption = entry.caption;

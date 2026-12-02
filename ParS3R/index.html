@@ -14,8 +14,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>ParS3R — Hierarchical Semantic 3D Scene Reconstruction</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/styles.css">
-  <script src="assets/app.js" defer></script>
+  <link rel="stylesheet" href="assets/styles.css?v=50f910a661">
+  <script src="assets/app.js?v=2c5a6413fe" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -127,11 +127,12 @@
       <div class="comparison-tabs" role="tablist" aria-label="Qualitative results">
         <button type="button" role="tab" id="tab-segmentation" aria-selected="true" aria-controls="comparison-panel" tabindex="0" data-comparison="segmentation">2D segmentation</button>
         <button type="button" role="tab" id="tab-reconstruction" aria-selected="false" aria-controls="comparison-panel" tabindex="-1" data-comparison="reconstruction">3D reconstruction</button>
-        <button type="button" role="tab" id="tab-unseen" aria-selected="false" aria-controls="comparison-panel" tabindex="-1" data-comparison="unseen">Unseen scenes</button>
+        <button type="button" role="tab" id="tab-challenging" aria-selected="false" aria-controls="comparison-panel" tabindex="-1" data-comparison="challenging">Challenging conditions</button>
         <button type="button" role="tab" id="tab-ablation" aria-selected="false" aria-controls="comparison-panel" tabindex="-1" data-comparison="ablation">Ablations</button>
       </div>
       <figure class="research-figure comparison-figure" id="comparison-panel" role="tabpanel" aria-labelledby="tab-segmentation" tabindex="0">
         <button type="button" class="figure-button" id="comparison-enlarge" data-lightbox data-caption="Qualitative part segmentation alongside ground truth and the baselines shown in the supplied comparison figure." aria-label="Enlarge the qualitative comparison">
+          <span class="condition-row-labels" id="condition-row-labels" hidden aria-hidden="true"></span>
           <img id="comparison-image" src="assets/figures/compare.webp" width="2200" height="1296" loading="lazy" alt="Part segmentation comparisons showing RGB images, ground truth, OmniSeg3D, THGS, SAGA, IGGT, and ParS3R.">
           <span class="zoom-label"><svg class="icon"><use href="#icon-expand"/></svg>Enlarge</span>
         </button>
