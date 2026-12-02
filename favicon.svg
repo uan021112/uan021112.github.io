@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Tianchi Luan</title>
+  <rect width="64" height="64" rx="14" fill="#1772d0"/>
+  <path d="M8 16h24v8h-8v24h-8V24H8z M56 16H44a8 8 0 0 0-8 8v16a8 8 0 0 0 8 8h12v-8H46a2 2 0 0 1-2-2V26a2 2 0 0 1 2-2h10z" fill="#fff"/>
+</svg>
