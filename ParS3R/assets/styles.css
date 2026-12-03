@@ -36,6 +36,11 @@ h3 { margin: 0 0 10px; font-size: 1.0625rem; font-weight: 650; }
 .project-header h1 { margin: 0 auto; max-width: 1040px; font-size: clamp(2rem, 3.2vw, 2.75rem); font-weight: 450; letter-spacing: -1.35px; line-height: 1.22; text-wrap: balance; }
 .project-name { color: var(--blue); font-weight: 700; }
 .nowrap { white-space: nowrap; }
+.project-venue { margin-top: 24px; color: var(--blue); font-size: 1.25rem; font-weight: 600; letter-spacing: .4px; }
+.project-authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; margin-top: 14px; font-size: 1.1875rem; line-height: 1.6; }
+.project-authors a { white-space: nowrap; }
+.project-authors sup, .author-note sup { font-size: .75em; line-height: 0; vertical-align: super; }
+.author-note { margin-top: 8px; color: var(--muted); font-size: .875rem; }
 .project-subtitle { margin: 22px 0 0; color: var(--muted); font-size: 1.125rem; }
 .project-links { display: flex; justify-content: center; gap: 42px; margin: 31px auto 36px; }
 .project-link { display: flex; align-items: center; flex-direction: column; min-width: 112px; font-size: 1rem; }
@@ -153,6 +158,8 @@ body:has(dialog[open]) { overflow: hidden; }
   .project-header { padding-top: 38px; }
   .project-header .eyebrow { font-size: .75rem; letter-spacing: 1px; }
   .project-header h1 { font-size: 1.9375rem; letter-spacing: -.9px; line-height: 1.25; }
+  .project-venue { margin-top: 20px; font-size: 1.125rem; }
+  .project-authors { gap: 6px 18px; margin-top: 12px; font-size: 1.0625rem; }
   .project-subtitle { font-size: .9375rem; margin-top: 18px; }
   .project-links { gap: 12px; margin: 25px 0 28px; }
   .project-link { min-width: 0; flex: 1; font-size: .875rem; }

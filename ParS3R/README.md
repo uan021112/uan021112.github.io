@@ -11,7 +11,9 @@ A static academic project page inspired by [mip-NeRF 360](https://jonbarron.info
 - `assets/posters/`: Video posters for static previews and reduced-motion mode.
 - `videos/3d/`: The supplied Truck, Building, Replica, and ScanNet++ animations.
 
-The [video](https://youtu.be/Rh4_QUzuR-c) and [code](https://github.com/uan021112/ParS3R) links are live. Paper and Benchmark remain marked **Coming soon** until their URLs are available. The current Overview is based on the code repository; it is not the unpublished paper's official abstract. Author details and BibTeX have not been added without confirmed publication text for this page.
+The header lists **AAAI 2027** and the authors **Tianchi Luan, Yuze Wang, Yue Qi**. Tianchi Luan is the sole first author; only Yue Qi carries the corresponding-author marker (†).
+
+The [video](https://youtu.be/Rh4_QUzuR-c) and [code](https://github.com/uan021112/ParS3R) links are live. Paper and Benchmark remain marked **Coming soon** until their URLs are available. The current Overview is based on the code repository; it is not the unpublished paper's official abstract. BibTeX will be added when the official citation is available.
 
 Replica provides Fine and Coarse levels. The original filename `002-corase.mp4` is intentionally preserved in the scene mapping. All other scenes have Fine, Medium, and Coarse levels.
 
