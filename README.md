@@ -22,7 +22,7 @@ A static academic homepage based on [Jon Barron's website](https://jonbarron.inf
 - Keep the footer attribution and its links to Jon Barron's website and source repository.
 - Paper entries in Publications are inside `.publications`. ParS3R (accepted to AAAI 2027) is listed first; its title and `Project Page` link point to the [project homepage](https://uan021112.github.io/ParS3R/), and `GitHub` links to its [code repository](https://github.com/uan021112/ParS3R). For a paper without a thumbnail, use `.publication-details` alone; it spans the full row. The mobile AR entry links to its ICXR 2026 oral session and lists its *Computers & Graphics* submission as under review. Its title and `SSRN` link point to the preprint, and `GitHub` links to the [project repository](https://github.com/uan021112/Feed-forward_model_meets_AR).
 - Authors are listed in `.publication-authors` in the confirmed order. Tianchi Luan is bold black text; the remaining authors are blue. Add links for known homepages and leave other names as plain text.
-- `.authorship-legend` provides shared notation for Publications: `*` means Equal contribution, and `†` means Corresponding author. Chen Wang appears before Minghuan Liu and is marked with `†`. Add symbols only for confirmed authorship roles.
+- Tianchi Luan is the sole first author of ParS3R. `.authorship-legend` provides shared notation for Publications: `†` means Corresponding author. Chen Wang appears before Minghuan Liu and is marked with `†`. Add symbols only for confirmed authorship roles.
 
 The site retains the template's Lato font, loaded from Google Fonts, with system fonts as a fallback.
 
