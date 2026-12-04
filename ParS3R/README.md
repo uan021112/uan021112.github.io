@@ -10,12 +10,12 @@ A static academic project page inspired by [mip-NeRF 360](https://jonbarron.info
 - `assets/figures/`: WebP figures converted from the supplied PDFs.
 - `assets/posters/`: Video posters for static previews and reduced-motion mode.
 - `videos/3d/`: The supplied Truck, Building, Replica, and ScanNet++ animations.
-- `videos/pars3r-overview-en.mp4`: The 60-second English overview, displayed first below the project header.
+- `videos/pars3r-overview-en.mp4`: The 60-second English overview of nine scenes, displayed first below the project header.
 - `assets/posters/pars3r-overview-en.webp`: The English overview poster.
 
 The header lists **AAAI 2027** and the authors **Tianchi Luan, Yuze Wang, Yue Qi**. Tianchi Luan is the sole first author; only Yue Qi carries the corresponding-author marker (†).
 
-The header Video link opens the English overview, with narration, on-screen subtitles, and native playback controls. It loads on demand and preserves the full 16:9 frame on mobile. The name is pronounced “parser”; the page and video retain the spelling ParS3R. The [YouTube walkthrough](https://youtu.be/Rh4_QUzuR-c) remains available farther down the page. The [code](https://github.com/uan021112/ParS3R) link is live. Paper and Benchmark remain marked **Coming soon** until their URLs are available. The current Overview is based on the code repository; it is not the unpublished paper's official abstract. BibTeX will be added when the official citation is available.
+The header Video link opens the English overview, with narration, on-screen subtitles, and native playback controls. The video shows nine selected scenes, including synchronized RGB and part-feature views, coarse-to-fine hierarchy comparisons, and indoor and outdoor reconstructions. It loads on demand and preserves the full 16:9 frame on mobile. The name is pronounced “parser”; the page and video retain the spelling ParS3R. The [YouTube walkthrough](https://youtu.be/Rh4_QUzuR-c) remains available farther down the page. The [code](https://github.com/uan021112/ParS3R) link is live. Paper and Benchmark remain marked **Coming soon** until their URLs are available. The current Overview is based on the code repository; it is not the unpublished paper's official abstract. BibTeX will be added when the official citation is available.
 
 Replica provides Fine and Coarse levels. The original filename `002-corase.mp4` is intentionally preserved in the scene mapping. All other scenes have Fine, Medium, and Coarse levels.
 
