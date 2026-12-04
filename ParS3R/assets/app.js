@@ -264,3 +264,24 @@ document.getElementById("load-video").addEventListener("click", () => {
   document.getElementById("youtube-player").replaceChildren(iframe);
   iframe.focus();
 });
+
+
+// Keep the first-page overview idle until the visitor explicitly starts it.
+// Without JavaScript, the video's native controls remain available.
+const overviewVideo = document.querySelector("#intro-video video");
+const overviewPlay = document.getElementById("play-overview");
+if (overviewVideo && overviewPlay) {
+  overviewVideo.controls = false;
+  overviewPlay.hidden = false;
+  overviewPlay.addEventListener("click", async () => {
+    overviewPlay.hidden = true;
+    overviewVideo.controls = true;
+    try {
+      await overviewVideo.play();
+    } catch {
+      overviewVideo.controls = false;
+      overviewPlay.hidden = false;
+      overviewPlay.querySelector(".intro-play-label").textContent = "Try again";
+    }
+  });
+}

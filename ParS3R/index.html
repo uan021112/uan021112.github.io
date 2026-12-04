@@ -16,8 +16,8 @@
   <title>ParS3R — Hierarchical Semantic 3D Scene Reconstruction</title>
   <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="assets/favicon.ico?v=267d9869ec">
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg?v=65a5866d2f">
-  <link rel="stylesheet" href="assets/styles.css?v=4dec84f6cb">
-  <script src="assets/app.js?v=2c5a6413fe" defer></script>
+  <link rel="stylesheet" href="assets/styles.css?v=c385094257">
+  <script src="assets/app.js?v=472f7f349f" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -48,9 +48,9 @@
         <span class="resource-icon"><svg class="icon"><use href="#icon-paper"/></svg></span>
         <span class="resource-label">Paper</span><span class="resource-note">Coming soon</span>
       </span>
-      <a class="project-link" href="https://youtu.be/Rh4_QUzuR-c" target="_blank" rel="noopener noreferrer">
+      <a class="project-link" href="#intro-video">
         <span class="resource-icon"><svg class="icon"><use href="#icon-video"/></svg></span>
-        <span class="resource-label">Video</span><span class="resource-note">Watch on YouTube</span>
+        <span class="resource-label">Video</span><span class="resource-note">Watch overview</span>
       </a>
       <span class="project-link unavailable" aria-label="Benchmark: coming soon">
         <span class="resource-icon"><svg class="icon"><use href="#icon-benchmark"/></svg></span>
@@ -64,14 +64,30 @@
   </header>
 
   <main id="main">
+    <figure class="intro-video container" id="intro-video" aria-labelledby="intro-video-caption">
+      <div class="intro-video-player">
+      <video controls playsinline preload="none" width="1920" height="1080"
+             poster="assets/posters/pars3r-overview-en.webp"
+             aria-label="ParS3R: a 60-second overview with English narration and on-screen subtitles">
+        <source src="videos/pars3r-overview-en.mp4" type="video/mp4">
+        <p><a href="videos/pars3r-overview-en.mp4">Download the English overview video</a>.</p>
+      </video>
+      <button class="intro-video-play" id="play-overview" type="button" hidden aria-label="Play the 60-second ParS3R overview">
+        <span class="play-circle"><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg></span>
+        <span class="intro-play-label">Play overview</span>
+      </button>
+      </div>
+      <figcaption id="intro-video-caption"><span><strong>ParS3R in 60 seconds.</strong> From scenes to parts.</span><a href="videos/pars3r-overview-en.mp4" download>Download video</a></figcaption>
+    </figure>
+
     <figure class="teaser container">
       <div class="teaser-labels" aria-hidden="true"><span>RGB reconstruction</span><span>Part features</span><span>Hierarchy · Level 1</span><span>Hierarchy · Level 2</span></div>
-      <img src="assets/figures/app.webp" width="2200" height="498" fetchpriority="high" alt="An indoor scene reconstructed as a colored point cloud, part-feature visualization, two levels of hierarchical regions.">
+      <img src="assets/figures/app.webp" width="2200" height="498" loading="lazy" alt="An indoor scene reconstructed as a colored point cloud, part-feature visualization, two levels of hierarchical regions.">
       <figcaption><strong>One scene, multiple levels of understanding.</strong> ParS3R jointly recovers 3D geometry and part features,<br class="desktop-break"> organizing a scene into a consistent hierarchy of regions.</figcaption>
     </figure>
 
     <nav class="section-nav container" aria-label="On this page">
-      <a href="#overview">Overview</a><a href="#results">3D results</a><a href="#method">Method</a><a href="#comparisons">Comparisons</a><a href="#video">Video</a>
+      <a href="#overview">Overview</a><a href="#results">3D results</a><a href="#method">Method</a><a href="#comparisons">Comparisons</a><a href="#intro-video">Video</a>
     </nav>
 
     <section class="section prose-section container" id="overview" aria-labelledby="overview-title">
