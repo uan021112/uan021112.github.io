@@ -16,7 +16,7 @@
   <title>ParS3R — Hierarchical Semantic 3D Scene Reconstruction</title>
   <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="assets/favicon.ico?v=267d9869ec">
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg?v=65a5866d2f">
-  <link rel="stylesheet" href="assets/styles.css?v=c385094257">
+  <link rel="stylesheet" href="assets/styles.css?v=992d457eff">
   <script src="assets/app.js?v=472f7f349f" defer></script>
 </head>
 <body>
@@ -64,20 +64,19 @@
   </header>
 
   <main id="main">
-    <figure class="intro-video container" id="intro-video" aria-labelledby="intro-video-caption">
+    <figure class="intro-video container" id="intro-video" aria-label="ParS3R overview video">
       <div class="intro-video-player">
-      <video controls playsinline preload="none" width="1920" height="1080"
-             poster="assets/posters/pars3r-overview-en.webp"
-             aria-label="ParS3R: a 60-second overview with English narration and on-screen subtitles">
-        <source src="videos/pars3r-overview-en.mp4" type="video/mp4">
-        <p><a href="videos/pars3r-overview-en.mp4">Download the English overview video</a>.</p>
-      </video>
-      <button class="intro-video-play" id="play-overview" type="button" hidden aria-label="Play the 60-second ParS3R overview">
-        <span class="play-circle"><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg></span>
-        <span class="intro-play-label">Play overview</span>
-      </button>
+        <video controls playsinline preload="none" width="1920" height="1080"
+               poster="assets/posters/pars3r-overview-en.webp"
+               aria-label="ParS3R: a 60-second overview with English narration and on-screen subtitles">
+          <source src="videos/pars3r-overview-en.mp4?v=022c65f66e6d" type="video/mp4">
+          <p><a href="videos/pars3r-overview-en.mp4?v=022c65f66e6d">Download the English overview video</a>.</p>
+        </video>
+        <button class="intro-video-play" id="play-overview" type="button" hidden aria-label="Play the 60-second ParS3R overview">
+          <span class="play-circle"><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg></span>
+          <span class="intro-play-label">Play overview</span>
+        </button>
       </div>
-      <figcaption id="intro-video-caption"><span><strong>ParS3R in 60 seconds.</strong> From scenes to parts.</span><a href="videos/pars3r-overview-en.mp4" download>Download video</a></figcaption>
     </figure>
 
     <figure class="teaser container">
