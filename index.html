@@ -43,12 +43,17 @@
         </header>
 
         <section class="content-section" aria-labelledby="publications-heading">
-          <h2 id="publications-heading">Publications</h2>
+          <input class="publication-filter-input" type="radio" name="publication-filter" id="publications-selected" value="selected" aria-controls="publications-list" checked>
+          <input class="publication-filter-input" type="radio" name="publication-filter" id="publications-all" value="all" aria-controls="publications-list">
+          <div class="publications-header">
+            <h2 id="publications-heading">Publications</h2>
+            <span class="publication-filters">(<label for="publications-selected">show selected</label> / <label for="publications-all">show all</label>)</span>
+          </div>
           <p class="authorship-legend">
             <span id="corresponding-author-note"><sup>†</sup> Corresponding author</span>
           </p>
-          <div class="publications">
-            <article class="publication">
+          <div class="publications" id="publications-list">
+            <article class="publication" data-selected>
               <a class="publication-thumbnail" href="images/parser.jpg">
                 <img src="images/parser.jpg" alt="ParS3R reconstructs a 3D point cloud with object and part labels from unposed photos of a living room" width="839" height="735" loading="lazy" decoding="async">
               </a>
