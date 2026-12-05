@@ -16,7 +16,7 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg?v=65a5866d2f">
   <link rel="stylesheet" href="assets/styles.css?v=2">
   <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js"}}</script>
-  <script type="module" src="assets/app.js?v=2"></script>
+  <script type="module" src="assets/app.js?v=3"></script>
 </head>
 <body>
   <a class="skip-link" href="#explore">Skip to scene explorer</a>
@@ -70,7 +70,7 @@
           </div>
           <div class="viewer-controls">
             <label class="range-control" for="explode"><span>Explode parts <output id="explode-output" for="explode">0%</output></span><input id="explode" type="range" min="0" max="100" value="0"><span class="range-ends"><span>Assembled</span><span>Separated</span></span></label>
-            <label class="range-control" for="level"><span>Hierarchy depth <output id="level-output" for="level">2</output></span><input id="level" type="range" min="1" max="5" value="2"><span class="range-ends"><span>Scene objects</span><span>Fine parts</span></span></label>
+            <label class="range-control" for="level"><span>Hierarchy depth <output id="level-output" for="level">25%</output></span><input id="level" type="range" min="0" max="100" step="1" value="25" aria-valuetext="25%"><span class="range-ends"><span>0% · Scene objects</span><span>100% · Fine parts</span></span></label>
           </div>
           <div class="viewer-options"><label><input id="show-shell" type="checkbox"> Show scene context</label><label><input id="isolate" type="checkbox"> Isolate selection</label><button id="focus-selection"><svg><use href="#i-focus"/></svg>Focus selection</button></div>
         </div>
@@ -118,7 +118,7 @@
         <p>The levels are relative to each query’s object-to-part path; they do not always correspond to the same kinds of parts. The scene root is excluded. For a path of <em>L</em> nodes, node <em>i</em> has normalized depth <code>r = i / (L − 1)</code>, starting at <code>i = 0</code>. In the three-node example above, the depths are 0, ½ and 1.</p>
         <p><strong>Coarse:</strong> 0 ≤ r &lt; ⅓ &nbsp;·&nbsp; <strong>Medium:</strong> ⅓ ≤ r &lt; ⅔ &nbsp;·&nbsp; <strong>Fine:</strong> ⅔ ≤ r ≤ 1.</p>
         <p>The first node in each interval is used. If an interval is empty, the nearest shallower node is used, or the shallowest available node. A single-node path has depth 1. Short paths may reuse a region; the fine representative is not necessarily a leaf.</p>
-        <p>Query points are sampled equally from each annotated leaf, and methods share the same input views. These evaluation intervals differ from the explorer’s absolute-depth control.</p>
+        <p>Query points are sampled equally from each annotated leaf, and methods share the same input views. The explorer’s slider instead spans the scene’s full depth: 0% shows scene objects and 100% reaches the finest parts.</p>
       </details>
     </section>
 

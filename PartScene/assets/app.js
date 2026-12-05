@@ -30,6 +30,21 @@ for (const [key, url] of Object.entries(resources)) {
 
 class SceneRequestError extends Error {}
 
+function defaultDepthPercent() {
+  const steps = activeData.maxDepth - 1;
+  return steps > 0 ? Math.round(((activeData.defaultDepth || 2) - 1) / steps * 100) : 0;
+}
+
+function setDepthControl(percent) {
+  const control = $('level');
+  control.value = percent;
+  const label = `${control.value}%`;
+  $('level-output').value = label;
+  control.setAttribute('aria-valuetext', label);
+  // Map the common percentage scale to a whole scene-wide hierarchy level.
+  return 1 + Math.round(Number(control.value) / 100 * (activeData.maxDepth - 1));
+}
+
 async function request(url, signal, binary = false) {
   try {
     const response = await fetch(url, { signal, cache: 'no-cache' });
@@ -109,9 +124,7 @@ async function loadScene(id) {
     const firstBranch = activeData.nodes.find(n => n.parent === activeData.root && n.children.length);
     expanded = new Set([activeData.root, ...(firstBranch ? [firstBranch.id] : [])]);
     $('node-search').value = '';
-    $('level').max = activeData.maxDepth;
-    $('level').value = activeData.defaultDepth || 2;
-    $('level-output').value = String(activeData.defaultDepth || 2);
+    const level = setDepthControl(defaultDepthPercent());
     $('explode').value = 0;
     $('explode-output').value = '0%';
     $('show-shell').checked = false;
@@ -128,7 +141,7 @@ async function loadScene(id) {
       colorFor = module.nodeColor;
       viewer ??= new module.SceneViewer($('scene-canvas'), id => selectNode(id, true));
       viewer.setData(loaded.data, loaded.positions, loaded.colors, loaded.indices);
-      viewer.update({ mode });
+      viewer.update({ mode, level });
       renderTree();
       $('viewer-poster').hidden = true;
       status.hidden = true;
@@ -281,7 +294,11 @@ $('expand-tree').onclick = () => { if (!activeData) return; expanded = new Set(a
 $('collapse-tree').onclick = () => { if (!activeData) return; expanded = new Set([activeData.root]); renderTree(); };
 $('clear-selection').onclick = () => { if (activeData) selectNode(activeData.root); };
 $('explode').addEventListener('input', e => { $('explode-output').value = e.target.value + '%'; viewer?.update({ explode: Number(e.target.value) / 100 }); });
-$('level').addEventListener('input', e => { $('level-output').value = e.target.value; viewer?.update({ level: Number(e.target.value) }); });
+$('level').addEventListener('input', e => {
+  if (!activeData) return;
+  const level = setDepthControl(e.target.value);
+  viewer?.update({ level });
+});
 $('show-shell').onchange = e => viewer?.update({ shell: e.target.checked });
 $('isolate').onchange = e => viewer?.update({ isolate: e.target.checked });
 $('focus-selection').onclick = () => viewer?.frame(true);
@@ -293,14 +310,14 @@ $('rotate-view').onclick = () => {
 $('reset-view').onclick = () => {
   if (!activeData) return;
   $('explode').value = 0; $('explode-output').value = '0%';
-  $('level').value = activeData.defaultDepth || 2; $('level-output').value = String(activeData.defaultDepth || 2);
+  const level = setDepthControl(defaultDepthPercent());
   $('show-shell').checked = false; $('isolate').checked = false;
   $('rotate-view').setAttribute('aria-pressed', 'false');
   viewer?.setAutoRotate(false);
   selected = null;
   $('node-search').value = '';
   expanded = new Set([activeData.root]);
-  viewer?.update({ selected, explode: 0, level: activeData.defaultDepth || 2, shell: false, isolate: false });
+  viewer?.update({ selected, explode: 0, level, shell: false, isolate: false });
   viewer?.frame();
   renderTree(); selectionDetails();
 };
