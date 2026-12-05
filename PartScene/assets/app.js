@@ -1,4 +1,4 @@
-import { resources } from './config.js';
+import { resources } from './config.js?v=2';
 import { DEFAULT_HIERARCHY_DEPTH } from './hierarchy.js?v=1';
 
 const $ = id => document.getElementById(id);
@@ -18,6 +18,10 @@ let viewerModule;
 for (const [key, url] of Object.entries(resources)) {
   if (!url || !/^https?:\/\//.test(url)) continue;
   document.querySelectorAll(`[data-resource="${key}"]`).forEach(button => {
+    if (button.tagName === 'A') {
+      button.href = url;
+      return;
+    }
     const link = document.createElement('a');
     link.className = button.className.replace('unavailable', '').trim();
     link.href = url;
