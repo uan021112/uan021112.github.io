@@ -1,4 +1,5 @@
 import { resources } from './config.js';
+import { DEFAULT_HIERARCHY_DEPTH } from './hierarchy.js?v=1';
 
 const $ = id => document.getElementById(id);
 const tabs = [...document.querySelectorAll('[data-scene]')];
@@ -30,19 +31,13 @@ for (const [key, url] of Object.entries(resources)) {
 
 class SceneRequestError extends Error {}
 
-function defaultDepthPercent() {
-  const steps = activeData.maxDepth - 1;
-  return steps > 0 ? Math.round(((activeData.defaultDepth || 2) - 1) / steps * 100) : 0;
-}
-
 function setDepthControl(percent) {
   const control = $('level');
   control.value = percent;
   const label = `${control.value}%`;
   $('level-output').value = label;
   control.setAttribute('aria-valuetext', label);
-  // Map the common percentage scale to a whole scene-wide hierarchy level.
-  return 1 + Math.round(Number(control.value) / 100 * (activeData.maxDepth - 1));
+  return Number(control.value) / 100;
 }
 
 async function request(url, signal, binary = false) {
@@ -124,7 +119,7 @@ async function loadScene(id) {
     const firstBranch = activeData.nodes.find(n => n.parent === activeData.root && n.children.length);
     expanded = new Set([activeData.root, ...(firstBranch ? [firstBranch.id] : [])]);
     $('node-search').value = '';
-    const level = setDepthControl(defaultDepthPercent());
+    const depth = setDepthControl(DEFAULT_HIERARCHY_DEPTH * 100);
     $('explode').value = 0;
     $('explode-output').value = '0%';
     $('show-shell').checked = false;
@@ -135,13 +130,13 @@ async function loadScene(id) {
     renderTree();
     selectionDetails();
     try {
-      viewerModule ??= import('./viewer.js');
+      viewerModule ??= import('./viewer.js?v=4');
       const module = await viewerModule;
       if (version !== loadId) return;
       colorFor = module.nodeColor;
       viewer ??= new module.SceneViewer($('scene-canvas'), id => selectNode(id, true));
       viewer.setData(loaded.data, loaded.positions, loaded.colors, loaded.indices);
-      viewer.update({ mode, level });
+      viewer.update({ mode, depth });
       renderTree();
       $('viewer-poster').hidden = true;
       status.hidden = true;
@@ -296,8 +291,8 @@ $('clear-selection').onclick = () => { if (activeData) selectNode(activeData.roo
 $('explode').addEventListener('input', e => { $('explode-output').value = e.target.value + '%'; viewer?.update({ explode: Number(e.target.value) / 100 }); });
 $('level').addEventListener('input', e => {
   if (!activeData) return;
-  const level = setDepthControl(e.target.value);
-  viewer?.update({ level });
+  const depth = setDepthControl(e.target.value);
+  viewer?.update({ depth });
 });
 $('show-shell').onchange = e => viewer?.update({ shell: e.target.checked });
 $('isolate').onchange = e => viewer?.update({ isolate: e.target.checked });
@@ -310,14 +305,14 @@ $('rotate-view').onclick = () => {
 $('reset-view').onclick = () => {
   if (!activeData) return;
   $('explode').value = 0; $('explode-output').value = '0%';
-  const level = setDepthControl(defaultDepthPercent());
+  const depth = setDepthControl(DEFAULT_HIERARCHY_DEPTH * 100);
   $('show-shell').checked = false; $('isolate').checked = false;
   $('rotate-view').setAttribute('aria-pressed', 'false');
   viewer?.setAutoRotate(false);
   selected = null;
   $('node-search').value = '';
   expanded = new Set([activeData.root]);
-  viewer?.update({ selected, explode: 0, level, shell: false, isolate: false });
+  viewer?.update({ selected, explode: 0, depth, shell: false, isolate: false });
   viewer?.frame();
   renderTree(); selectionDetails();
 };
@@ -341,5 +336,16 @@ document.addEventListener('viewer-context-lost', () => {
 });
 
 // Expose read-only diagnostics for reproducible browser checks, not data mutation.
-Object.defineProperty(window, 'partsceneStatus', { get: () => ({ scene: activeData?.id, selected, nodeCount: activeData?.nodeCount, renderedParts: viewer?.parts.filter(p => p.object.visible === true).length, explodedParts: viewer?.parts.filter(p => p.object.visible === true && p.object.position.lengthSq() > 0).length, visibilityIsBoolean: viewer?.parts.every(p => typeof p.object.visible === 'boolean'), explode: viewer?.state.explode, depth: viewer?.state.level, mode, camera: viewer?.camera.position.toArray() }) });
+Object.defineProperty(window, 'partsceneStatus', { get: () => ({
+  scene: activeData?.id, selected, nodeCount: activeData?.nodeCount,
+  renderedParts: viewer?.parts.filter(p => p.object.visible === true).length,
+  explodedParts: viewer?.parts.filter(p => p.object.visible === true && p.object.position.lengthSq() > 0).length,
+  visibilityIsBoolean: viewer?.parts.every(p => typeof p.object.visible === 'boolean'),
+  explode: viewer?.state.explode, depth: viewer?.state.depth, mode,
+  camera: viewer?.camera.position.toArray(),
+  hierarchyGroups: viewer?.parts.map(({ node, object }) => ({
+    leafId: node.id, ancestorId: object.userData.cutId, visible: object.visible,
+    position: object.position.toArray(),
+  })),
+}) });
 loadScene('room_0');

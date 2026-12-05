@@ -16,7 +16,7 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg?v=65a5866d2f">
   <link rel="stylesheet" href="assets/styles.css?v=2">
   <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js"}}</script>
-  <script type="module" src="assets/app.js?v=3"></script>
+  <script type="module" src="assets/app.js?v=4"></script>
 </head>
 <body>
   <a class="skip-link" href="#explore">Skip to scene explorer</a>
@@ -83,6 +83,7 @@
         </aside>
       </div>
       <div class="explorer-caption"><p><strong>Try it:</strong> choose a node in the tree, then move “Explode parts” to reveal its components.</p></div>
+      <p class="preview-note">Hierarchy depth is relative to each object-to-part path: 0% shows whole objects, and 100% reaches every path’s finest part, even when paths have different lengths.</p>
       <p class="preview-note">Real annotations, with geometry simplified for the browser. Node counts refer to the displayed annotation version; full hierarchies and node IDs are preserved. Room shells and background surfaces are initially hidden for visibility.</p>
       <noscript><style>.loading,#scene-canvas,.viewer-controls,.viewer-options,.viewer-topbar,.hierarchy-panel{display:none}.explorer{display:block}</style><p class="notice">Enable JavaScript to rotate the scenes and explore their annotation trees. The scene previews and benchmark information remain available below.</p></noscript>
     </section>
@@ -118,7 +119,7 @@
         <p>The levels are relative to each query’s object-to-part path; they do not always correspond to the same kinds of parts. The scene root is excluded. For a path of <em>L</em> nodes, node <em>i</em> has normalized depth <code>r = i / (L − 1)</code>, starting at <code>i = 0</code>. In the three-node example above, the depths are 0, ½ and 1.</p>
         <p><strong>Coarse:</strong> 0 ≤ r &lt; ⅓ &nbsp;·&nbsp; <strong>Medium:</strong> ⅓ ≤ r &lt; ⅔ &nbsp;·&nbsp; <strong>Fine:</strong> ⅔ ≤ r ≤ 1.</p>
         <p>The first node in each interval is used. If an interval is empty, the nearest shallower node is used, or the shallowest available node. A single-node path has depth 1. Short paths may reuse a region; the fine representative is not necessarily a leaf.</p>
-        <p>Query points are sampled equally from each annotated leaf, and methods share the same input views. The explorer’s slider instead spans the scene’s full depth: 0% shows scene objects and 100% reaches the finest parts.</p>
+        <p>Query points are sampled equally from each annotated leaf, and methods share the same input views. The explorer also normalizes each object-to-part path independently; its slider chooses the deepest node at or below the selected percentage. When a branch is selected, its immediate components become the starting level.</p>
       </details>
     </section>
 

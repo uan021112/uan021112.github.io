@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
+import { DEFAULT_HIERARCHY_DEPTH, normalizedAncestorId } from './hierarchy.js?v=1';
 
 // Adapted from collectExplosionLeaves / showExplosionTreeNode in the
 // 3D-Hierarchal-Annotator. Keep each leaf's real geometry and move its active
@@ -31,7 +32,7 @@ export class SceneViewer {
     this.scene.add(this.group);
     this.parts = [];
     this.nodes = new Map();
-    this.state = { level: 2, explode: 0, mode: 'parts', shell: false, isolate: false, selected: null };
+    this.state = { depth: DEFAULT_HIERARCHY_DEPTH, explode: 0, mode: 'parts', shell: false, isolate: false, selected: null };
     this.dirty = true;
     this.visible = true;
     this.raycaster = new THREE.Raycaster();
@@ -151,7 +152,7 @@ export class SceneViewer {
       this.group.add(object);
       this.parts.push({ node: this.nodes.get(leaf.id), object, originalColor, partShading });
     }
-    this.state = { ...this.state, selected: null, isolate: false, explode: 0, level: data.defaultDepth || 2, shell: false };
+    this.state = { ...this.state, selected: null, isolate: false, explode: 0, depth: DEFAULT_HIERARCHY_DEPTH, shell: false };
     this.update();
     this.frame();
     this.resize();
@@ -160,18 +161,20 @@ export class SceneViewer {
   update(next = {}) {
     Object.assign(this.state, next);
     if (!this.data) return;
-    const { level, explode, mode, shell, isolate, selected } = this.state;
+    const { depth, explode, mode, shell, isolate, selected } = this.state;
     const selection = this.nodes.get(selected);
     const rootBox = this.activeBox(selection);
     const center = rootBox.getCenter(new THREE.Vector3());
     const extent = Math.max(...rootBox.getSize(new THREE.Vector3()).toArray(), 0.2);
-    const cut = selection ? Math.max(level, selection.depth + 1) : level;
     for (const part of this.parts) {
       const { node, object } = part;
       const inside = !selection || node.path.includes(selected);
       // An explicitly selected architectural node is always inspectable.
       object.visible = Boolean((!node.shell || shell || (selection && inside)) && (!isolate || inside));
-      const ancestorId = node.path[Math.min(cut, node.path.length - 1)];
+      // Focused branches start at their immediate components. Other objects
+      // keep their own object-to-leaf scale, even when the selection is deep.
+      const startIndex = selection && inside ? selection.depth + 1 : 1;
+      const ancestorId = normalizedAncestorId(node.path, depth, startIndex);
       const ancestor = this.nodes.get(ancestorId);
       object.userData.cutId = ancestorId;
       object.geometry.setAttribute('color', mode === 'rgb' ? part.originalColor : part.partShading);
