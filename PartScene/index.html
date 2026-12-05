@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PartScene is a benchmark introduced in ParS3R for hierarchical 3D scene understanding. Explore real scene annotations, object-to-part hierarchies, and interactive exploded views.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="PartScene — A Benchmark for Hierarchical 3D Scene Understanding">
+  <meta property="og:description" content="50 scenes. Three source datasets. From whole scenes to fine-grained parts. Introduced in ParS3R.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://uan021112.github.io/PartScene/">
+  <meta property="og:image" content="https://uan021112.github.io/PartScene/assets/images/room_0.webp">
+  <title>PartScene — Hierarchical 3D Scene Benchmark</title>
+  <link rel="canonical" href="https://uan021112.github.io/PartScene/">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="assets/favicon.ico?v=267d9869ec">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg?v=65a5866d2f">
+  <link rel="stylesheet" href="assets/styles.css?v=2">
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js"}}</script>
+  <script type="module" src="assets/app.js?v=2"></script>
+</head>
+<body>
+  <a class="skip-link" href="#explore">Skip to scene explorer</a>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-paper" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20"/></symbol>
+    <symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-5h14v5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 3v7h7"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M21 6H10a7 7 0 0 0-7 7m4 9-4-4 4-4M3 18h11a7 7 0 0 0 7-7"/></symbol>
+  </svg>
+
+  <header class="project-header container">
+    <a class="paper-origin" href="https://uan021112.github.io/ParS3R/">Introduced in <strong>ParS3R</strong><span aria-hidden="true">·</span>AAAI 2027</a>
+    <h1>PartScene</h1>
+    <p class="project-title">A Benchmark for Hierarchical<br class="desktop-break"> 3D Scene Understanding</p>
+    <p class="authors"><a href="https://uan021112.github.io/">Tianchi Luan</a><a href="https://yuzewang1998.github.io/">Yuze Wang</a><a href="https://scse.buaa.edu.cn/info/1078/2661.htm">Yue Qi<sup>†</sup></a></p>
+    <p class="author-note">From the authors of ParS3R · <sup>†</sup> Corresponding author</p>
+    <nav class="resource-links" aria-label="Project resources">
+      <a class="resource" href="https://uan021112.github.io/ParS3R/"><svg><use href="#i-paper"/></svg><span>ParS3R<span class="resource-sub">Paper project</span></span></a>
+      <button class="resource unavailable" type="button" disabled data-resource="code" title="The annotation and benchmark-generation code will be linked here when released."><svg><use href="#i-code"/></svg><span>Benchmark code<span class="resource-sub">Coming soon</span></span></button>
+      <button class="resource unavailable" type="button" disabled data-resource="dataset" title="The PartScene dataset will be linked here when released."><svg><use href="#i-data"/></svg><span>Dataset<span class="resource-sub">Coming soon</span></span></button>
+      <a class="resource" href="#explore"><svg><use href="#i-tree"/></svg><span>Explore in 3D<span class="resource-sub">Interactive annotations</span></span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="explorer-section container" id="explore" aria-labelledby="explore-title">
+      <div class="section-intro"><h2 id="explore-title">A scene is more than a collection of objects.</h2><p>Explore how objects decompose into parts, and how parts fit into a whole.</p></div>
+      <div class="scene-tabs" role="tablist" aria-label="Choose a scene">
+        <button id="tab-room_0" class="scene-tab active" role="tab" aria-selected="true" aria-controls="scene-panel" data-scene="room_0"><img src="assets/images/room_0.webp" alt="" width="164" height="100"><span><strong>Living room</strong><small>Replica · 179 nodes</small></span></button>
+        <button id="tab-office_4" class="scene-tab" role="tab" aria-selected="false" aria-controls="scene-panel" tabindex="-1" data-scene="office_4"><img src="assets/images/office_4.webp" alt="" width="164" height="100"><span><strong>Meeting room</strong><small>Replica · 144 nodes</small></span></button>
+        <button id="tab-room_2" class="scene-tab" role="tab" aria-selected="false" aria-controls="scene-panel" tabindex="-1" data-scene="room_2"><img src="assets/images/room_2.webp" alt="" width="164" height="100"><span><strong>Dining room</strong><small>Replica · 146 nodes</small></span></button>
+        <button id="tab-Truck" class="scene-tab" role="tab" aria-selected="false" aria-controls="scene-panel" tabindex="-1" data-scene="Truck"><img src="assets/images/Truck.webp" alt="" width="164" height="100"><span><strong>Truck</strong><small>Tanks and Temples · 71 nodes</small></span></button>
+      </div>
+      <div class="explorer" id="scene-panel" role="tabpanel" aria-labelledby="tab-room_0">
+        <div class="viewer-main">
+          <div class="viewer-topbar">
+            <div class="mode-switch" role="group" aria-label="Scene colors"><button class="active" data-mode="parts" aria-pressed="true">Parts</button><button data-mode="rgb" aria-pressed="false">RGB</button></div>
+            <div class="viewer-actions"><button id="rotate-view" class="icon-button" aria-label="Auto-rotate scene" aria-pressed="false" title="Auto-rotate"><svg><use href="#i-rotate"/></svg></button><button id="reset-view" class="icon-button" aria-label="Reset scene view" title="Reset view"><svg><use href="#i-reset"/></svg></button><button id="fullscreen-view" class="icon-button" aria-label="Toggle fullscreen" title="Fullscreen"><svg><use href="#i-expand"/></svg></button></div>
+          </div>
+          <div class="viewport" id="viewport" aria-label="Interactive 3D scene">
+            <img class="viewer-poster" id="viewer-poster" src="assets/images/room_0.webp" alt="Colored 3D annotations of a living room" width="1000" height="740">
+            <canvas id="scene-canvas" tabindex="0" aria-label="3D scene. Drag to orbit, scroll to zoom. Arrow keys rotate; plus and minus zoom. Select parts with the hierarchy panel."></canvas>
+            <div class="loading" id="viewer-status" role="status"><span class="loading-ring"></span>Loading scene…</div>
+            <div class="viewport-label"><span id="scene-source">REPLICA</span><strong id="scene-id">room_0</strong></div>
+            <span class="selected-tooltip" id="point-tooltip" hidden></span>
+            <div class="view-hint">Drag to orbit <span>·</span> Scroll to zoom <span>·</span> Click a part</div>
+          </div>
+          <div class="viewer-controls">
+            <label class="range-control" for="explode"><span>Explode parts <output id="explode-output" for="explode">0%</output></span><input id="explode" type="range" min="0" max="100" value="0"><span class="range-ends"><span>Assembled</span><span>Separated</span></span></label>
+            <label class="range-control" for="level"><span>Hierarchy depth <output id="level-output" for="level">2</output></span><input id="level" type="range" min="1" max="5" value="2"><span class="range-ends"><span>Scene objects</span><span>Fine parts</span></span></label>
+          </div>
+          <div class="viewer-options"><label><input id="show-shell" type="checkbox"> Show scene context</label><label><input id="isolate" type="checkbox"> Isolate selection</label><button id="focus-selection"><svg><use href="#i-focus"/></svg>Focus selection</button></div>
+        </div>
+        <aside class="hierarchy-panel" aria-label="Scene annotation hierarchy">
+          <div class="hierarchy-heading"><h3>Scene hierarchy</h3><span id="node-stats">179 nodes · 133 leaves</span></div>
+          <label class="search-box"><span class="sr-only">Search annotation nodes</span><input id="node-search" type="search" placeholder="Find an object or part…" autocomplete="off"></label>
+          <div class="tree-toolbar"><button id="expand-tree">Expand all</button><button id="collapse-tree">Collapse</button><button id="clear-selection">Clear selection</button></div>
+          <div class="hierarchy-tree" id="hierarchy-tree" aria-label="Annotated objects and parts"></div>
+          <div class="selection-detail" aria-live="polite"><span class="detail-label">SELECTED PATH</span><div id="selection-path">Scene</div><p id="selection-meta">Select a node to highlight its geometry.</p></div>
+        </aside>
+      </div>
+      <div class="explorer-caption"><p><strong>Try it:</strong> choose a node in the tree, then move “Explode parts” to reveal its components.</p></div>
+      <p class="preview-note">Real annotations, with geometry simplified for the browser. Node counts refer to the displayed annotation version; full hierarchies and node IDs are preserved. Room shells and background surfaces are initially hidden for visibility.</p>
+      <noscript><style>.loading,#scene-canvas,.viewer-controls,.viewer-options,.viewer-topbar,.hierarchy-panel{display:none}.explorer{display:block}</style><p class="notice">Enable JavaScript to rotate the scenes and explore their annotation trees. The scene previews and benchmark information remain available below.</p></noscript>
+    </section>
+
+    <section class="overview text-container" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">From whole scenes to fine-grained parts</h2>
+      <p><strong>PartScene</strong> is the scene-level benchmark introduced in <a href="https://uan021112.github.io/ParS3R/"><em>ParS3R: Feed-Forward Part-Aware Hierarchical Semantic 3D Scene Reconstruction</em></a>. It evaluates the recovery of scene geometry together with nested object-to-part regions from multi-view images.</p>
+      <p>A chair can be an object in a room, a collection of a seat, backrest and base, or a set of even finer components. PartScene represents these relationships as <strong>variable-depth hierarchies</strong>, covering indoor rooms, architectural structures and outdoor objects. Its evaluation aligns semantic granularity across methods, allowing meaningful comparisons between different tree structures.</p>
+      <div class="key-stats" aria-label="Benchmark composition reported in ParS3R"><div><strong>50</strong><span>evaluation scenes</span></div><div><strong>3</strong><span>source datasets</span></div><div><strong>7</strong><span>maximum tree depth</span></div></div>
+      <p class="stats-source">Benchmark composition reported in the ParS3R supplementary material.</p>
+    </section>
+
+    <section class="dataset-section text-container" id="dataset" aria-labelledby="dataset-title">
+      <h2 id="dataset-title">One benchmark, diverse 3D worlds</h2>
+      <p>PartScene brings three complementary sources into a shared object-to-part evaluation. All 50 scenes are reserved for evaluation; their hierarchical annotations are not used to train ParS3R.</p>
+      <div class="table-wrap"><table><caption class="sr-only">PartScene dataset composition</caption><thead><tr><th>Source</th><th>Scenes</th><th>Environment</th><th>What it brings</th></tr></thead><tbody><tr><td><strong>ScanNet++</strong></td><td>26</td><td>Indoor</td><td>Real indoor scans and detailed scene entities</td></tr><tr><td><strong>Replica</strong></td><td>17</td><td>Indoor</td><td>Richly structured rooms and furniture parts</td></tr><tr><td><strong>Tanks and Temples</strong></td><td>7</td><td>Indoor &amp; outdoor</td><td>Large structures, vehicles and varied scene scales</td></tr></tbody></table></div>
+      <p class="small-note">Annotations refer to vertices in the reference geometry. Source datasets retain their original licenses and access requirements.</p>
+    </section>
+
+    <section class="protocol-section text-container" aria-labelledby="protocol-title">
+      <h2 id="protocol-title">Evaluating across levels of detail</h2>
+      <p>A point on a chair’s seat belongs to several nested regions: the <strong>whole chair</strong>, its <strong>body</strong>, and the <strong>seat</strong> itself. PartScene evaluates whether a method recovers the right region at each level of detail.</p>
+      <figure class="granularity-example">
+        <div class="granularity-path">
+          <div class="granularity-step"><img src="assets/images/granularity-chair.png" alt="The entire annotated chair is highlighted in blue, with a gold query point on its seat." width="960" height="840" loading="lazy"><span>Coarse</span><strong>Whole chair</strong><p>Body and legs</p></div>
+          <span class="granularity-arrow" aria-hidden="true">→</span>
+          <div class="granularity-step"><img src="assets/images/granularity-body.png" alt="The chair body is highlighted in blue; the legs are faded. The same query point remains on the seat." width="960" height="840" loading="lazy"><span>Medium</span><strong>Chair body</strong><p>Seat and backrest</p></div>
+          <span class="granularity-arrow" aria-hidden="true">→</span>
+          <div class="granularity-step"><img src="assets/images/granularity-seat.png" alt="Only the seat is highlighted in blue; the rest of the chair is faded. The query point lies inside the highlighted seat." width="960" height="840" loading="lazy"><span>Fine</span><strong>Seat</strong><p>One individual part</p></div>
+        </div>
+        <figcaption><span class="query-key" aria-hidden="true"></span> Same query point, three nested regions. Blue shows the region being evaluated.<br>Example from the dining room annotation: chair → body → seat.</figcaption>
+      </figure>
+      <details class="protocol-details"><summary>How are coarse, medium and fine defined?</summary>
+        <p>The levels are relative to each query’s object-to-part path; they do not always correspond to the same kinds of parts. The scene root is excluded. For a path of <em>L</em> nodes, node <em>i</em> has normalized depth <code>r = i / (L − 1)</code>, starting at <code>i = 0</code>. In the three-node example above, the depths are 0, ½ and 1.</p>
+        <p><strong>Coarse:</strong> 0 ≤ r &lt; ⅓ &nbsp;·&nbsp; <strong>Medium:</strong> ⅓ ≤ r &lt; ⅔ &nbsp;·&nbsp; <strong>Fine:</strong> ⅔ ≤ r ≤ 1.</p>
+        <p>The first node in each interval is used. If an interval is empty, the nearest shallower node is used, or the shallowest available node. A single-node path has depth 1. Short paths may reuse a region; the fine representative is not necessarily a leaf.</p>
+        <p>Query points are sampled equally from each annotated leaf, and methods share the same input views. These evaluation intervals differ from the explorer’s absolute-depth control.</p>
+      </details>
+    </section>
+
+    <section class="tools-section container" id="tools" aria-labelledby="tools-title">
+      <h2 id="tools-title">Annotate scenes. Build test sets.</h2>
+      <p class="section-description">Companion tools cover both steps of constructing the benchmark.</p>
+      <div class="tool-grid"><article><a class="screenshot-link" href="assets/images/annotator.webp" aria-label="Open full annotation tool screenshot"><img src="assets/images/annotator.webp" alt="The hierarchical annotator showing a colored scene, editable tree and exploded part view" width="1400" height="950" loading="lazy"></a><h3>3D hierarchical annotation</h3><p>Select geometry with brush and lasso tools, organize objects and parts in a tree, inspect exploded views, and export vertex-index annotations in PartNeXt format.</p></article><article><a class="screenshot-link" href="assets/images/benchmark.webp" aria-label="Open full benchmark-generation screenshot"><img src="assets/images/benchmark.webp" alt="The benchmark workspace with a query pixel, matched parts and selected input views" width="1400" height="950" loading="lazy"></a><h3>Multi-view test-set generation</h3><p>Choose a query pixel, review its matching hierarchy path, select calibrated input views, and export the query and image set for evaluation.</p></article></div>
+      <div class="release-row"><div><strong>Benchmark code</strong><p>Annotation and test-set generation tools</p></div><button class="release-button" disabled data-resource="code">Coming soon</button></div>
+      <div class="release-row"><div><strong>PartScene dataset</strong><p>Scene annotations and benchmark data</p></div><button class="release-button" disabled data-resource="dataset">Coming soon</button></div>
+    </section>
+
+    <section class="paper-section text-container" aria-labelledby="paper-title"><h2 id="paper-title">Part of ParS3R</h2><p>PartScene was introduced in <strong>ParS3R: Feed-Forward Part-Aware Hierarchical Semantic 3D Scene Reconstruction</strong>, by Tianchi Luan, Yuze Wang and Yue Qi.</p><p>For the reconstruction method, qualitative results and project updates, visit the <a href="https://uan021112.github.io/ParS3R/">ParS3R project page</a>. Please refer to the paper when using PartScene; the official citation will be added with the paper release.</p></section>
+  </main>
+  <footer class="text-container"><p>PartScene · A scene-level benchmark from <a href="https://uan021112.github.io/ParS3R/">ParS3R</a>.</p><p>Page layout inspired by <a href="https://jonbarron.info/mipnerf360/">Mip-NeRF 360</a>. Interactive viewer adapted from the ParS3R annotation tools, using <a href="https://threejs.org/">three.js</a>.</p></footer>
+</body>
+</html>

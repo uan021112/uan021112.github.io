@@ -1,0 +1,41 @@
+[
+  {
+    "id": "room_0",
+    "title": "Living room",
+    "dataset": "Replica",
+    "nodeCount": 179,
+    "leafCount": 133,
+    "maxDepth": 5,
+    "pointCount": 114243,
+    "triangleCount": 211054
+  },
+  {
+    "id": "office_4",
+    "title": "Meeting room",
+    "dataset": "Replica",
+    "nodeCount": 144,
+    "leafCount": 97,
+    "maxDepth": 5,
+    "pointCount": 112081,
+    "triangleCount": 209920
+  },
+  {
+    "id": "room_2",
+    "title": "Dining room",
+    "dataset": "Replica",
+    "nodeCount": 146,
+    "leafCount": 104,
+    "maxDepth": 4,
+    "pointCount": 111586,
+    "triangleCount": 210099
+  },
+  {
+    "id": "Truck",
+    "title": "Truck",
+    "dataset": "Tanks and Temples",
+    "nodeCount": 71,
+    "leafCount": 50,
+    "maxDepth": 6,
+    "pointCount": 229997
+  }
+]
