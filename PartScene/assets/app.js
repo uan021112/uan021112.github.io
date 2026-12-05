@@ -1,4 +1,4 @@
-import { resources } from './config.js?v=2';
+import { resources } from './config.js?v=3';
 import { DEFAULT_HIERARCHY_DEPTH } from './hierarchy.js?v=1';
 
 const $ = id => document.getElementById(id);
@@ -134,7 +134,7 @@ async function loadScene(id) {
     renderTree();
     selectionDetails();
     try {
-      viewerModule ??= import('./viewer.js?v=4');
+      viewerModule ??= import('./viewer.js?v=5');
       const module = await viewerModule;
       if (version !== loadId) return;
       colorFor = module.nodeColor;

@@ -14,7 +14,7 @@ export class SceneViewer {
     this.canvas = canvas;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    this.renderer.setClearColor('#f5f8fa');
+    this.renderer.setClearColor(getComputedStyle(canvas).getPropertyValue('--soft').trim() || '#f6f8fa');
     this.scene = new THREE.Scene();
     this.scene.add(new THREE.HemisphereLight(0xffffff, 0xc0cbd5, 2));
     const keyLight = new THREE.DirectionalLight(0xffffff, 2.1);

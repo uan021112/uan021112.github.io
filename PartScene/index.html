@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://uan021112.github.io/PartScene/">
   <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="assets/favicon.ico?v=267d9869ec">
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg?v=65a5866d2f">
-  <link rel="stylesheet" href="assets/styles.css?v=3">
+  <link rel="stylesheet" href="assets/styles.css?v=4">
   <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js"}}</script>
-  <script type="module" src="assets/app.js?v=5"></script>
+  <script type="module" src="assets/app.js?v=6"></script>
 </head>
 <body>
   <a class="skip-link" href="#explore">Skip to scene explorer</a>
@@ -39,7 +39,7 @@
     <p class="author-note">From the authors of ParS3R · <sup>†</sup> Corresponding author</p>
     <nav class="resource-links" aria-label="Project resources">
       <a class="resource" href="https://uan021112.github.io/ParS3R/"><svg><use href="#i-paper"/></svg><span>ParS3R<span class="resource-sub">Paper project</span></span></a>
-      <button class="resource unavailable" type="button" disabled data-resource="code" title="The annotation and benchmark-generation code will be linked here when released."><svg><use href="#i-code"/></svg><span>Benchmark code<span class="resource-sub">Coming soon</span></span></button>
+      <a class="resource" href="https://github.com/uan021112/PartArbor" data-resource="code"><svg><use href="#i-code"/></svg><span>Benchmark code<span class="resource-sub">PartArbor</span></span></a>
       <a class="resource" href="https://huggingface.co/datasets/Luan1112/PartScene" data-resource="dataset"><svg><use href="#i-data"/></svg><span>Dataset<span class="resource-sub">Hugging Face</span></span></a>
       <a class="resource" href="#explore"><svg><use href="#i-tree"/></svg><span>Explore in 3D<span class="resource-sub">Interactive annotations</span></span></a>
     </nav>
@@ -127,7 +127,7 @@
       <h2 id="tools-title">Annotate scenes. Build test sets.</h2>
       <p class="section-description">Companion tools cover both steps of constructing the benchmark.</p>
       <div class="tool-grid"><article><a class="screenshot-link" href="assets/images/annotator.webp" aria-label="Open full annotation tool screenshot"><img src="assets/images/annotator.webp" alt="The hierarchical annotator showing a colored scene, editable tree and exploded part view" width="1400" height="950" loading="lazy"></a><h3>3D hierarchical annotation</h3><p>Select geometry with brush and lasso tools, organize objects and parts in a tree, inspect exploded views, and export vertex-index annotations in PartNeXt format.</p></article><article><a class="screenshot-link" href="assets/images/benchmark.webp" aria-label="Open full benchmark-generation screenshot"><img src="assets/images/benchmark.webp" alt="The benchmark workspace with a query pixel, matched parts and selected input views" width="1400" height="950" loading="lazy"></a><h3>Multi-view test-set generation</h3><p>Choose a query pixel, review its matching hierarchy path, select calibrated input views, and export the query and image set for evaluation.</p></article></div>
-      <div class="release-row"><div><strong>Benchmark code</strong><p>Annotation and test-set generation tools</p></div><button class="release-button" disabled data-resource="code">Coming soon</button></div>
+      <div class="release-row"><div><strong>Benchmark code</strong><p>Annotation and test-set generation tools</p></div><a class="release-button" href="https://github.com/uan021112/PartArbor" data-resource="code">View code</a></div>
       <div class="release-row"><div><strong>PartScene dataset</strong><p>Scene annotations and benchmark data</p></div><a class="release-button" href="https://huggingface.co/datasets/Luan1112/PartScene" data-resource="dataset">Get dataset</a></div>
     </section>
 

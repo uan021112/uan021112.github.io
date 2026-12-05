@@ -9,7 +9,7 @@ PartScene is a benchmark introduced in [ParS3R](https://uan021112.github.io/ParS
 - `index.html`: benchmark overview, scene explorer, evaluation example, and resource links.
 - `assets/app.js` and `assets/viewer.js`: scene loading, hierarchy navigation, and interactive 3D rendering.
 - `assets/scenes/`: complete annotation trees and simplified geometry for the four web previews.
-- `assets/config.js`: public resource URLs. The [dataset is hosted on Hugging Face](https://huggingface.co/datasets/Luan1112/PartScene); the code URL remains pending. Keep the static dataset links in `index.html` in sync with this configuration so downloads also work without JavaScript.
+- `assets/config.js`: public resource URLs for [PartArbor on GitHub](https://github.com/uan021112/PartArbor) and the [dataset on Hugging Face](https://huggingface.co/datasets/Luan1112/PartScene). Keep the static resource links in `index.html` in sync with this configuration so they also work without JavaScript.
 - `assets/vendor/`: locally bundled three.js, orbit controls, and license notices.
 
 The preview geometry is simplified for browser display; the original annotation tree and node IDs are retained. These assets are visualization examples, not the full evaluation dataset. The original source-dataset licenses apply.
