@@ -4,7 +4,7 @@ A static academic homepage based on [Jon Barron's website](https://jonbarron.inf
 
 ## Editing content
 
-- `index.html`: Homepage structure, including the English and Chinese names, biography, laboratory and advisor links, and contact details. Publications contains papers and shared authorship notes. Service lists reviewing experience, including ICASSP 2027. The Misc. section below introduces the design background and links to Art & Design.
+- `index.html`: Homepage structure, including the English and Chinese names, biography, laboratory and advisor links, and contact details. Publications contains papers and shared authorship notes. Services lists ICASSP 2027 under Conference Reviewer. Add journal reviewing experience separately under Journal Reviewer when applicable. The Misc. section below introduces the design background and links to Art & Design.
 - `stylesheet.css`: Centered layout, typography, links, and responsive styles.
 - `favicon.svg`: Blue rounded-square browser tab icon with a white TC monogram, shared by the homepage and Art & Design. The letters use vector paths without a font dependency. `favicon.ico` provides 16, 32, and 48 px fallbacks; regenerate it with `convert -background none -density 384 favicon.svg -resize 256x256 -define icon:auto-resize=48,32,16 favicon.ico` after changing the SVG.
 - `avatar.js`: Avatar interaction. The first four activations keep the original image; the fifth switches to `images/hi.png`; the sixth restores the original and resets the counter. Mouse, touch, and keyboard Enter/Space share the same counter, which resets on reload.
