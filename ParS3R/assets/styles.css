@@ -137,6 +137,13 @@ a.project-link:hover .resource-icon { transform: translateY(-3px); background: #
 .release-section h2 { font-size: 1.25rem; margin: 0 0 10px; letter-spacing: -.3px; }
 .release-section p { font-size: 1rem; line-height: 1.8; color: var(--muted); }
 .release-badge { border: 1px solid #d7dde4; padding: 7px 16px; border-radius: 30px; color: #626b77; white-space: nowrap; font-size: .875rem; }
+.citation-section { max-width: 880px; margin-bottom: 62px; }
+.citation-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.citation-heading h2 { margin: 0; }
+.citation-heading a { font-size: .875rem; }
+.citation-section > p { margin-bottom: 18px; color: var(--muted); }
+.citation-code { margin: 0; padding: 20px; border: 1px solid var(--line); border-radius: 6px; background: var(--wash); white-space: pre-wrap; overflow-wrap: anywhere; font: .8125rem/1.8 ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; }
+.citation-code code { font: inherit; }
 .footer { padding: 29px 0 32px; border-top: 1px solid var(--line); }
 .footer > p:first-child { display: flex; align-items: center; gap: 16px; }
 .footer strong { color: #35475a; font-size: 1rem; }

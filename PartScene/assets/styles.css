@@ -23,6 +23,11 @@
 @media(max-width:400px){.container,.text-container{width:calc(100% - 28px)}.resource-links{gap:15px}.project-title{font-size:1.4rem}.scene-tab strong{font-size:.65rem}.scene-tab small{font-size:.57rem}.viewport{height:310px;min-height:310px}.viewer-options{gap:8px;font-size:.65rem}.viewer-options button{font-size:.65rem}.view-hint{font-size:.65rem}.hierarchy-heading>span{font-size:.68rem}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
+.citation-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 16px}
+.citation-heading a{font-size:.875rem}
+.citation-code{margin:0;padding:20px;border:1px solid var(--line);border-radius:6px;background:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere;font:.8125rem/1.8 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.citation-code code{font:inherit}
+
 /* Keep the annotation controls readable at normal browser zoom. */
 .load-error-details{max-width:100%;font-size:.75rem;text-align:left}.load-error-details summary{cursor:pointer}.load-error-details pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;max-height:150px;overflow:auto}
 .scene-tab>span{min-width:0}.scene-tab small{white-space:normal;line-height:1.4}
