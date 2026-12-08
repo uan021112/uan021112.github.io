@@ -12,7 +12,8 @@ A static academic project page inspired by [mip-NeRF 360](https://jonbarron.info
 - `videos/3d/`: The supplied Truck, Building, Replica, and ScanNet++ animations.
 - `videos/pars3r-overview-en.mp4`: The 60-second English overview of nine scenes, displayed first below the project header.
 - `assets/posters/pars3r-overview-en.webp`: The English overview poster.
-- The BibTeX section at `#citation` displays the author-supplied arXiv citation using the key `luan2026pars3r` and is linked from the section navigation. Keep its displayed entry in sync with the PartScene page.
+- The BibTeX section at `#citation` displays the author-supplied arXiv citation using the key `luan2026pars3r` and is linked from the section navigation. Its **Copy BibTeX** button copies the displayed entry and shows success feedback. If automatic copying is unavailable, the citation is selected for manual copying. Keep its displayed entry in sync with the PartScene page.
+- `assets/citation.js`: Copies the displayed BibTeX to the clipboard and announces the result. The citation remains selectable without JavaScript.
 
 The header lists **AAAI 2027** and the authors **Tianchi Luan, Yuze Wang, Yue Qi**. Tianchi Luan is the sole first author; only Yue Qi carries the corresponding-author marker (†).
 
