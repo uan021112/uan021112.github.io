@@ -44,10 +44,10 @@
     <p class="author-note" id="corresponding-author-note"><sup aria-hidden="true">†</sup> Corresponding author</p>
     <p class="project-subtitle">From unposed images to a 3D world with structure.</p>
     <nav class="project-links" aria-label="Project resources">
-      <span class="project-link unavailable" aria-label="Paper: coming soon">
+      <a class="project-link" href="https://arxiv.org/pdf/2612.09524" aria-label="ParS3R paper PDF on arXiv">
         <span class="resource-icon"><svg class="icon"><use href="#icon-paper"/></svg></span>
-        <span class="resource-label">Paper</span><span class="resource-note">Coming soon</span>
-      </span>
+        <span class="resource-label">Paper</span><span class="resource-note">arXiv PDF</span>
+      </a>
       <a class="project-link" href="https://uan021112.github.io/PartScene/">
         <span class="resource-icon"><svg class="icon"><use href="#icon-benchmark"/></svg></span>
         <span class="resource-label">Benchmark</span><span class="resource-note">Explore PartScene</span>
@@ -87,7 +87,7 @@
 
     <section class="section prose-section container" id="overview" aria-labelledby="overview-title">
       <h2 id="overview-title">Overview</h2>
-      <!-- This project overview is based on the code repository, not the unpublished paper's abstract. -->
+      <!-- This project overview is based on the code repository. -->
       <p>Understanding a 3D scene means recovering both its geometry and the parts that compose it. <strong>ParS3R</strong> is a feed-forward approach to part-aware, hierarchical semantic 3D scene reconstruction. Given RGB images of the same scene, it reconstructs a colored point cloud and groups its points into parts at multiple levels of detail, without input camera poses or per-scene optimization.</p>
       <p>The network jointly predicts depth, camera parameters, and a 16-dimensional part feature for each pixel. These predictions lift image features into 3D, where clustering produces nested regions with labels shared across views. The resulting hierarchy lets us explore a scene from fine-grained parts to larger regions.</p>
       <div class="key-properties" aria-label="Key properties">
@@ -171,8 +171,8 @@
     </section>
 
     <section class="release-section container" id="resources" aria-labelledby="release-title">
-      <div><h2 id="release-title">Paper &amp; benchmark</h2><p>Explore the <a href="https://uan021112.github.io/PartScene/" target="_blank" rel="noopener noreferrer">PartScene benchmark</a> for hierarchical 3D scene understanding.<br>The paper will be linked here when it is available.</p></div>
-      <span class="release-badge">Paper coming soon</span>
+      <div><h2 id="release-title">Paper &amp; benchmark</h2><p>Read the <a href="https://arxiv.org/abs/2612.09524" target="_blank" rel="noopener noreferrer">ParS3R paper on arXiv</a> and explore the <a href="https://uan021112.github.io/PartScene/" target="_blank" rel="noopener noreferrer">PartScene benchmark</a> for hierarchical 3D scene understanding.</p></div>
+      <a class="release-badge" href="https://arxiv.org/pdf/2612.09524" target="_blank" rel="noopener noreferrer">Read paper (PDF)</a>
     </section>
   </main>
 

@@ -2,7 +2,7 @@
 
 Website: [uan021112.github.io/PartScene/](https://uan021112.github.io/PartScene/)
 
-PartScene is a benchmark introduced in [ParS3R](https://uan021112.github.io/ParS3R/) for hierarchical 3D scene understanding. This static project page presents the benchmark, its annotation and test-set generation tools, and four interactive scene annotations.
+PartScene is a benchmark introduced in [ParS3R](https://uan021112.github.io/ParS3R/) for hierarchical 3D scene understanding. This static project page presents the benchmark, its annotation and test-set generation tools, and four interactive scene annotations. The paper section links to [arXiv:2612.09524](https://arxiv.org/abs/2612.09524) for the paper and citation metadata.
 
 ## Files
 
