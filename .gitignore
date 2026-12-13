@@ -1,3 +1,6 @@
 # Only the compiled CV is served on the public homepage.
 /PhD_Application_CV/
 /PhD_Application_CV.zip
+
+# Local agent instructions (not served on GitHub Pages).
+/AGENTS.md
